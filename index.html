@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6 Meses Juntos 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#2a070d;
+    --bg-mid:#5c0f1e;
+    --bg-mid2:#8f1927;
+    --red-bright:#e2334a;
+    --red-soft:#ff6b7a;
+    --blush:#ffd9dc;
+    --gold:#f0c675;
+    --paper:#fffaf4;
+    --paper-edge:#f0d9c3;
+    --ink:#5c1420;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:linear-gradient(180deg,var(--bg-deep) 0%,var(--bg-mid) 55%,var(--bg-mid2) 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:'Poppins',sans-serif;
+    color:var(--blush);
+    position:relative;
+  }
+
+  /* ---------- ESTRELLAS ---------- */
+  #stars{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+  }
+  .star{
+    position:absolute;
+    width:2px;height:2px;
+    background:#fff;
+    border-radius:50%;
+    opacity:.7;
+    animation:twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.6);}
+  }
+
+  /* ---------- BURBUJAS AMBIENTE ---------- */
+  #ambient-bubbles{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .ambient-bubble{
+    position:absolute;
+    bottom:-120px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), rgba(226,51,74,.12) 60%, rgba(255,255,255,0) 75%);
+    border:1px solid rgba(255,255,255,.18);
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0) rotate(0deg); opacity:0;}
+    8%{opacity:.9;}
+    90%{opacity:.5;}
+    100%{transform:translateY(-115vh) translateX(20px) rotate(25deg); opacity:0;}
+  }
+
+  section{
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem 1.2rem 4rem;
+  }
+
+  .eyebrow{
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    font-size:.68rem;
+    font-weight:400;
+    color:var(--gold);
+    opacity:.85;
+    margin-bottom:1.4rem;
+  }
+
+  h1.title{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(2.1rem, 6.4vw, 4.6rem);
+    line-height:1.35;
+    padding:.3em .15em .22em;
+    max-width:22ch;
+    background:linear-gradient(180deg, #fff 10%, var(--red-soft) 60%, var(--gold) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 0 18px rgba(255,179,198,.35));
+    animation:floatTitle 6s ease-in-out infinite;
+    overflow:visible;
+  }
+  @keyframes floatTitle{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+  }
+
+  .subtitle{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.1rem, 2.4vw, 1.5rem);
+    color:var(--blush);
+    opacity:.85;
+    margin-top:.8rem;
+    max-width:32ch;
+  }
+
+  .hint{
+    margin-top:3.5rem;
+    font-size:.8rem;
+    letter-spacing:.08em;
+    color:var(--blush);
+    opacity:.65;
+    animation:pulseHint 2.6s ease-in-out infinite;
+  }
+  @keyframes pulseHint{
+    0%,100%{opacity:.4;}
+    50%{opacity:.85;}
+  }
+
+  /* ---------- SOBRE ---------- */
+  .envelope-wrap{
+    margin-top:2.4rem;
+    perspective:1400px;
+  }
+
+  .envelope{
+    position:relative;
+    width:min(78vw, 300px);
+    height:calc(min(78vw, 300px) * 0.64);
+    cursor:pointer;
+    animation:bob 4.5s ease-in-out infinite;
+    transition:transform .5s ease;
+  }
+  .envelope:hover{transform:scale(1.035) translateY(-2px);}
+  @keyframes bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+
+  .envelope-body{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(155deg, #fff8ef, #ffd9d9 60%, #f3b8ba);
+    border-radius:10px;
+    box-shadow:
+      0 20px 45px rgba(42,7,13,.5),
+      0 0 0 1px rgba(255,255,255,.2) inset;
+    overflow:hidden;
+  }
+
+  .envelope-body::before,
+  .envelope-body::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    width:0; height:0;
+    border-style:solid;
+  }
+  .envelope-body::before{
+    left:0;
+    border-width:0 0 78px 150px;
+    border-color:transparent transparent rgba(255,255,255,.28) transparent;
+  }
+  .envelope-body::after{
+    right:0;
+    border-width:0 150px 78px 0;
+    border-color:transparent transparent rgba(0,0,0,.06) transparent;
+  }
+
+  .envelope-flap{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:60%;
+    background:linear-gradient(155deg, #ffdede, #e8949c);
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    transform-origin:top center;
+    transform:rotateX(0deg);
+    transition:transform .9s cubic-bezier(.6,-0.28,.28,1.3);
+    box-shadow:0 2px 6px rgba(0,0,0,.15) inset;
+    z-index:3;
+  }
+
+  .envelope.open .envelope-flap{
+    transform:rotateX(180deg);
+    z-index:1;
+  }
+
+  .seal{
+    position:absolute;
+    top:50%; left:50%;
+    width:52px; height:52px;
+    background:radial-gradient(circle at 35% 30%, #ff5f6f, #a3132b 70%);
+    border-radius:50%;
+    transform:translate(-50%,-46%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Great Vibes', cursive;
+    font-size:1.5rem;
+    color:#fff2e9;
+    box-shadow:0 4px 10px rgba(0,0,0,.35);
+    z-index:4;
+    transition:opacity .4s ease, transform .5s ease;
+  }
+  .envelope.open .seal{
+    opacity:0;
+    transform:translate(-50%,-46%) scale(.4);
+  }
+
+  .letter-peek{
+    position:absolute;
+    left:8%; right:8%;
+    bottom:8%;
+    height:70%;
+    background:var(--paper);
+    border-radius:6px;
+    box-shadow:0 -4px 14px rgba(0,0,0,.12);
+    transform:translateY(85%);
+    transition:transform .7s ease .1s;
+    z-index:2;
+  }
+  .envelope.open .letter-peek{
+    transform:translateY(6%);
+  }
+
+  .cta-text{
+    margin-top:1.6rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1rem;
+    color:var(--gold);
+    opacity:.9;
+  }
+
+  /* ---------- OVERLAY DE LA CARTA ---------- */
+  .letter-overlay{
+    position:fixed;
+    inset:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:1.5rem;
+    background:radial-gradient(circle at 50% 40%, rgba(143,25,39,.78), rgba(20,4,8,.95));
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .5s ease;
+  }
+  .letter-overlay.visible{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  /* halo tipo burbuja detrás de la tarjeta, la tarjeta en sí queda limpia y legible */
+  .bubble-halo{
+    position:relative;
+    width:min(94vw, 620px);
+    max-height:88vh;
+    display:flex;
+    justify-content:center;
+  }
+  .bubble-halo::before{
+    content:"";
+    position:absolute;
+    inset:-18px;
+    border-radius:38px;
+    background:conic-gradient(from 200deg, rgba(255,255,255,.35), rgba(226,51,74,.15), rgba(240,198,117,.3), rgba(255,255,255,.35));
+    filter:blur(2px);
+    opacity:.6;
+    pointer-events:none;
+    transform:scale(.94);
+    transition:transform .55s cubic-bezier(.2,.9,.3,1.3), opacity .5s ease;
+  }
+  .letter-overlay.visible .bubble-halo::before{
+    transform:scale(1);
+    opacity:.9;
+  }
+
+  .bubble-card{
+    position:relative;
+    width:100%;
+    max-height:88vh;
+    overflow-y:auto;
+    padding:clamp(2.4rem,5vw,3.4rem) clamp(2rem,6vw,3.8rem);
+    background:var(--paper);
+    border-radius:28px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.6) inset,
+      0 30px 70px rgba(10,3,6,.55),
+      0 0 50px rgba(226,51,74,.3);
+    transform:scale(.75);
+    opacity:0;
+    transition:transform .5s cubic-bezier(.2,.9,.3,1.3), opacity .45s ease;
+  }
+  .letter-overlay.visible .bubble-card{
+    transform:scale(1);
+    opacity:1;
+  }
+
+  .close-btn{
+    position:absolute;
+    top:1.1rem; right:1.3rem;
+    width:38px; height:38px;
+    border:none;
+    border-radius:50%;
+    background:rgba(92,20,32,.08);
+    color:var(--ink);
+    font-size:1.1rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background .2s ease;
+    z-index:2;
+  }
+  .close-btn:hover{background:rgba(92,20,32,.18);}
+
+  .letter-heading{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(1.9rem,5vw,2.5rem);
+    color:var(--red-bright);
+    margin-bottom:1.3rem;
+    text-align:center;
+    letter-spacing:.01em;
+  }
+
+  .letter-body{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:clamp(1.12rem,2.6vw,1.32rem);
+    line-height:1.85;
+    color:var(--ink);
+  }
+  .letter-body::after{
+    content:"";
+    display:table;
+    clear:both;
+  }
+  .letter-body p{margin-bottom:1.15rem;}
+  .letter-body .signature{
+    margin-top:1.7rem;
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:1.4rem;
+    color:var(--red-bright);
+    text-align:right;
+  }
+
+  /* ---------- FOTOS DENTRO DE LA CARTA (estilo polaroid) ---------- */
+  .letter-photo{
+    width:clamp(96px, 26vw, 140px);
+    background:#fff;
+    padding:.5rem .5rem 1.1rem;
+    border-radius:4px;
+    box-shadow:
+      0 10px 20px rgba(20,3,6,.28),
+      0 2px 5px rgba(20,3,6,.18);
+    position:relative;
+  }
+  .letter-photo .frame{
+    width:100%;
+    aspect-ratio:1/1.05;
+    overflow:hidden;
+    background:linear-gradient(160deg,#fbe9e7,#f3d3d6);
+    border-radius:2px;
+  }
+  .letter-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .letter-photo .fallback{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:.5rem;
+    font-family:'Poppins',sans-serif;
+    font-size:.62rem;
+    letter-spacing:.02em;
+    color:#b3545f;
+    line-height:1.3;
+  }
+
+  .letter-photo.top-left{
+    float:left;
+    margin:0 1.3rem .7rem 0;
+    transform:rotate(-7deg);
+  }
+  .letter-photo.bottom-right{
+    float:right;
+    margin:.6rem 0 .5rem 1.3rem;
+    transform:rotate(6deg);
+  }
+
+  /* ---------- SECCION GALERIA ---------- */
+  .gallery-section{
+    padding:5rem 1.2rem 7rem;
+    max-width:1100px;
+    margin:0 auto;
+    text-align:center;
+  }
+
+  .gallery-heading{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(2.4rem,6vw,3.4rem);
+    color:var(--red-soft);
+    margin-bottom:.6rem;
+  }
+  .gallery-sub{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    color:var(--blush);
+    opacity:.75;
+    max-width:46ch;
+    margin:0 auto 3.2rem;
+    font-size:1.05rem;
+  }
+
+  .bubble-field{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1.6rem;
+    justify-content:center;
+    align-items:flex-start;
+  }
+
+  .photo-bubble{
+    position:relative;
+    border-radius:50%;
+    overflow:hidden;
+    background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), rgba(255,255,255,0) 55%),
+               linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.08) inset,
+      0 18px 34px rgba(20,3,6,.4),
+      0 0 24px rgba(226,51,74,.2);
+    animation:floatBubble 7s ease-in-out infinite;
+  }
+  .photo-bubble img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .photo-bubble .fallback{
+    width:100%;height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:.85rem;
+    color:rgba(255,255,255,.55);
+    padding:1rem;
+    line-height:1.3;
+  }
+
+  .photo-bubble.size-lg{width:210px;height:210px;}
+  .photo-bubble.size-md{width:160px;height:160px; margin-top:2.2rem;}
+  .photo-bubble.size-sm{width:120px;height:120px; margin-top:3.4rem;}
+
+  .photo-bubble:nth-child(odd){animation-delay:.4s;}
+  .photo-bubble:nth-child(3n){animation-delay:1.1s;}
+  .photo-bubble:nth-child(4n){animation-delay:1.8s;}
+
+  @keyframes floatBubble{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-14px) rotate(1.5deg);}
+  }
+
+  .folder-note{
+    margin-top:3.4rem;
+    display:inline-block;
+    font-size:.82rem;
+    letter-spacing:.02em;
+    color:var(--blush);
+    opacity:.6;
+    font-family:'Poppins',sans-serif;
+    font-weight:300;
+    max-width:52ch;
+  }
+  .folder-note code{
+    background:rgba(255,255,255,.08);
+    padding:.1rem .4rem;
+    border-radius:4px;
+    color:var(--gold);
+    font-family:monospace;
+  }
+
+  footer{
+    text-align:center;
+    padding:2.5rem 1rem 3rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1rem;
+    color:var(--blush);
+    opacity:.55;
+    position:relative;
+    z-index:1;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="ambient-bubbles"></div>
+
+<section class="hero">
+  <div class="eyebrow">18 de agosto</div>
+  <h1 class="title">Feliz 6 meses juntos</h1>
+  <h1 class="title">Kiara de mi vida y mi corazón</h1>
+  <p class="subtitle">La historia más bonita que tengo, ya medio año.</p>
+
+   <div class="envelope-wrap">
+    <div class="envelope" id="envelope">
+      <div class="envelope-body">
+        <div class="letter-peek"></div>
+        <div class="envelope-flap"></div>
+        <div class="seal">S</div>
+      </div>
+    </div>
+    <p class="cta-text">Toca el sobre para abrir tu carta</p>
+  </div>
+
+
+  <p class="hint">↓↓↓↓↓</p>
+</section>
+
+<div class="letter-overlay" id="letterOverlay">
+  <div class="bubble-halo">
+    <div class="bubble-card">
+      <button class="close-btn" id="closeLetter" aria-label="Cerrar carta">✕</button>
+      <h2 class="letter-heading">Para ti con mucho amor ❤️</h2>
+      <div class="letter-body">
+        <div class="letter-photo top-left">
+          <div class="frame">
+            <img src="imagenes/carta1.jpg" alt="Foto en la carta" onerror="this.parentElement.innerHTML='<div class=&quot;fallback&quot;>Tu foto aquí ✦ carta1.jpg</div>'">
+          </div>
+        </div>
+        <p>Hola mi amor, hoy se cumplen seis meses desde que decidimos caminar juntos, bromear junto, despertar juntos, experimentar y arriesgar juntos; y bueno, se que no se compara a otros regalos que te di pero no quería dejarte sin un presente hoy, asi que te hice esto, espero y te guste mucho :'D.</p>
+        <p>Primero antes que nada decirte que gracias, jamas me cansare de darte las gracias, gracias por las risas de alegria y timidas que se te escapan sin querer, por las conversaciones que se alargan hasta cualquier hora, y por hacer que lo cotidiano se sienta especial solo porque estás tú; gracias por tu calida compañia, por tu amor incondicional, por tus bromas, por los momentos tanto felices como incomodos, gracias por todo, por ser como eres, tan dulce, linda, perfecta, amable, tierna, simpatica, maravillosa, increiblemente guapa, y sobre todo, por ser Kiara.</p>
+        <div class="letter-photo bottom-right">
+          <div class="frame">
+            <img src="imagenes/carta2.jpg" alt="Foto en la carta" onerror="this.parentElement.innerHTML='<div class=&quot;fallback&quot;>Tu foto aquí ✦ carta2.jpg</div>'">
+          </div>
+        </div>
+        <p>En seis meses hemos construido algo que se nota en las cosas pequeñas, en cómo caminamos agarrados de la mano, en los mensajes de buenos días, en las ganas de contarte todo primero a ti y que queiras contarme cosas a mi, en los abrazos que tuvimos, en las llamadas hasta el dia siguiente, en las fotos, en los recuerdos bonitos y no tan bonitos, en las partidas de juegos que nos matan de risa, en las bromas, inclusive en los silencios, gracias por hacerlos tan especiales, porque sin ti mi vida seria monotona y en verdad estoy muy feliz de que llegaras a ella, te ganaste mi amor tal y como eres, y si, te amo a mas no poder con todo mi ser, amo todo de ti sin excepciones.</p>
+        <p>Esto apenas empieza, y no puedo esperar a ver todo lo que nos falta por vivir, la experiencias que tendremos, las risas que tendremos, nuestro almbun de fotos lleno, chats y mensajes por montones, porque lo que yo busco contigo no tiene fin, quiero una vida contigo y más que eso, si hay vida despues de la muerte, tambien la quiero contigo, llegaste a mi vida para quedarte y hacerla feliz, de corazón muchas gracias, y no olvides que te amo, te amo con todo mi corazón y ser, te amo con todo lo que soy y sere, te amo Kiara Alessandra Tenorio Goycochea.</p>
+        <p class="signature">Con todo mi cariño, para ti ❤️</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="gallery-section" id="galeria">
+  <h2 class="gallery-heading">Nuestros momentos</h2>
+  <p class="gallery-sub">Cada burbuja guarda un recuerdo bonito y bello de lo que fuimos formando con el paso del tiempo.</p>
+
+  <div class="bubble-field" id="bubbleField">
+    <div class="photo-bubble size-lg"><img src="imagenes/foto1.jpg" alt="Foto 1" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',innerText:'Tu foto aquí ✦ foto1.jpg'}))"></div>
+    <div class="photo-bubble size-md"><img src="imagenes/foto2.jpg" alt="Foto 2" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',innerText:'Tu foto aquí ✦ foto2.jpg'}))"></div>
+    <div class="photo-bubble size-sm"><img src="imagenes/foto3.jpg" alt="Foto 3" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',innerText:'Tu foto aquí ✦ foto3.jpg'}))"></div>
+    <div class="photo-bubble size-md"><img src="imagenes/foto4.jpg" alt="Foto 4" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',innerText:'Tu foto aquí ✦ foto4.jpg'}))"></div>
+    <div class="photo-bubble size-lg"><img src="imagenes/foto5.jpg" alt="Foto 5" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',innerText:'Tu foto aquí ✦ foto5.jpg'}))"></div>
+    <div class="photo-bubble size-sm"><img src="imagenes/foto6.jpg" alt="Foto 6" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',innerText:'Tu foto aquí ✦ foto6.jpg'}))"></div>
+    <div class="photo-bubble size-md"><img src="imagenes/foto7.jpg" alt="Foto 7" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',innerText:'Tu foto aquí ✦ foto7.jpg'}))"></div>
+    <div class="photo-bubble size-sm"><img src="imagenes/foto8.jpg" alt="Foto 8" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',innerText:'Tu foto aquí ✦ foto8.jpg'}))"></div>
+  </div>
+
+</section>
+
+<footer>hecho con cariño, para nuestra historia de amor 🤍</footer>
+
+<script>
+  // Estrellas
+  const starsContainer = document.getElementById('stars');
+  const STAR_COUNT = 90;
+  for(let i=0;i<STAR_COUNT;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top = Math.random()*100 + 'vh';
+    s.style.animationDelay = (Math.random()*3.5) + 's';
+    s.style.animationDuration = (2.5 + Math.random()*3) + 's';
+    starsContainer.appendChild(s);
+  }
+
+  // Burbujas ambientales
+  const bubbleLayer = document.getElementById('ambient-bubbles');
+  const BUBBLE_COUNT = 14;
+  for(let i=0;i<BUBBLE_COUNT;i++){
+    const b = document.createElement('div');
+    b.className = 'ambient-bubble';
+    const size = 14 + Math.random()*46;
+    b.style.width = size + 'px';
+    b.style.height = size + 'px';
+    b.style.left = Math.random()*100 + 'vw';
+    b.style.animationDuration = (10 + Math.random()*14) + 's';
+    b.style.animationDelay = (Math.random()*14) + 's';
+    bubbleLayer.appendChild(b);
+  }
+
+  // Sobre / carta
+  const envelope = document.getElementById('envelope');
+  const overlay = document.getElementById('letterOverlay');
+  const closeBtn = document.getElementById('closeLetter');
+
+   function openLetter(){
+    envelope.classList.add('open');
+    setTimeout(()=> overlay.classList.add('visible'), 500);
+  }
+  function closeLetter(){
+    if(!overlay.classList.contains('visible')) return;
+    overlay.classList.remove('visible');
+    // espera a que la carta termine de encogerse antes de que el sobre se cierre,
+    // así se ve como si la carta "regresara" adentro
+    setTimeout(()=> envelope.classList.remove('open'), 320);
+  }
+  envelope.addEventListener('click', openLetter);
+  closeBtn.addEventListener('click', closeLetter);
+  overlay.addEventListener('click', (e)=>{
+    if(e.target === overlay) closeLetter();
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape') closeLetter();
+  });
+</script>
+
+</body>
+</html>
